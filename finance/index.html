@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="text/svg" href="https://static.cdn-kaspi.kz/kkz/main/ico/favicon/favicon.svg">
+    <title>Kaspi магазин калькулятор</title>
+    <script src="get_information.js"></script>
+    <script src="calculate.js"></script>
+    <script src="setOption.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            background: #f4f4f4;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            width: 100%;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .div-input{
+            padding: 10px;
+            margin-top: 10px;
+        }
+        .my-div-input{
+            background: green;
+        }
+        .my-button{
+            margin-top: 0px;
+            width: 20px;
+        }
+        .my-input{
+            margin-top: 0px;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Kaspi магазин калькулятор</h2>
+        <!-- Себестоимость -->
+        <div class="div-input">
+            <label>Себестоимость (KZT):</label>
+            <input type="number" id="cost_price" oninput="calculateProfit()" placeholder="0">
+        </div>
+        <!-- Продажа -->
+        <div class="div-input">
+            <label>Продажа (KZT):</label>
+            <input type="number" id="sale" placeholder="0" oninput="calculateProfit()">
+        </div>
+        <!-- Комиссия за Каспий -->
+        <div class="div-input">
+            <p>
+            <label>Выберите категорию:</label>
+            <select id="category" onchange="subCategorySet()"></select>
+            </p>
+
+            <p>
+            <label>Выберите подкатегорию:</label>
+            <select id="subcategory" onchange="productType()"></select>
+            </p>
+
+            <p>
+            <label>Выберите тип товара</label>
+            <select id="product-type"></select>
+            </p>
+        </div>
+        <!-- Налог -->
+        <div class="div-input">
+            <label>Налог (%):</label>
+            <input type="number" id="tax" placeholder="3%" oninput="calculateProfit()" value="3">
+        </div>
+        <!-- Дополнительный расходы -->
+        <div class="my-div-input">
+            <div>
+                <input class="my-input" type="text" placeholder="Введите названия расхода">
+                <button class="my-button">+</button>
+            </div>
+        </div>
+        <!-- Прибыль -->
+        <div class="div-input">
+            <label>Прибыль (KZT):</label>
+            <input type="number" id="profit" value="0" oninput="calculateSale()">
+        </div>
+    </div>
+    <script type="text/javascript">
+        getCategoryes();
+    </script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Печатать и редактировать нумерацию ящиков</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        #receipt-container {
+            width: 58mm;
+            margin: auto;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .receipt {
+            width: 58mm;
+            height: 40mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 140px;
+            font-weight: bold;
+            line-height: 40mm;
+        }
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            font-size: 18px;
+        }
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            div, p, input, button {
+                display: none;
+                }
+            #receipt-container {
+                border: none;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <p>
+            Box name <input type="text" name="name" value="exemple">
+        </p>
+        <p>
+            Start number <input type="number" name="start" value="1">
+        </p>
+        <p>
+            End number <input type="number" name="end" value="5">
+        </p>
+        <p>
+            <button onclick="generateReceipts()">Generate</button>
+        </p>
+    </div>
+    <button onclick="printReceipts()">Печать</button>
+    <div id="receipt-container"></div>
+
+    <script>
+        function generateReceipts() {
+            let start = parseInt(document.getElementsByName('start')[0].value);
+            let end = parseInt(document.getElementsByName("end")[0].value);
+            let boxname = document.getElementsByName("name")[0].value;
+            let container = document.getElementById("receipt-container");
+            container.innerHTML = ""; // Очищаем перед генерацией
+
+            for (let i = start; i <= end; i++) {
+                let receipt = document.createElement("div");
+                receipt.classList.add("receipt");
+                receipt.textContent = boxname + i;
+
+                // Если число больше 99, уменьшаем шрифт
+                if (i >= 100) {
+                    receipt.style.fontSize = "120px";
+                }
+
+                container.appendChild(receipt);
+            }
+        }
+
+        function printReceipts() {
+            window.print();
+        }
+
+        generateReceipts();
+    </script>
+
+</body>
+</html>

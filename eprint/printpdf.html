@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просмотр нескольких PDF</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        #dropZone {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px dashed #007bff;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+        }
+        #dropZone.hover {
+            background-color: #e0e0e0;
+        }
+        .pdf-container {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        canvas {
+            margin: 10px;
+            border: 1px solid #ddd;
+        }
+        @media print {
+            .noprint {
+                display: none;
+            }
+            .pdf-container {
+                display: block; /* Чтобы PDF-страницы печатались */
+            }
+            canvas {
+                page-break-after: always; /* Переводит страницы PDF на новый лист */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2 class="noprint">Перетащите PDF-файлы</h2>
+    <div id="dropZone" class="noprint">Перетащите файлы сюда или кликните</div>
+    <button onclick="printPage()" class="noprint">Печать</button>
+    <div class="pdf-container" id="pdfContainer"></div>
+
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const pdfContainer = document.getElementById('pdfContainer');
+
+        dropZone.addEventListener('dragover', (event) => {
+            event.preventDefault();
+            dropZone.classList.add('hover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('hover');
+        });
+
+        dropZone.addEventListener('drop', (event) => {
+            event.preventDefault();
+            dropZone.classList.remove('hover');
+            const files = event.dataTransfer.files;
+            handleFiles(files);
+        });
+
+        dropZone.addEventListener('click', () => {
+            let input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/pdf';
+            input.multiple = true;
+            input.onchange = (e) => {
+                handleFiles(e.target.files);
+            };
+            input.click();
+        });
+
+        function handleFiles(files) {
+            pdfContainer.innerHTML = ""; // Очищаем перед загрузкой новых файлов
+            for (let file of files) {
+                if (file.type === "application/pdf") {
+                    let url = URL.createObjectURL(file);
+                    renderPDF(url);
+                } else {
+                    alert("Пожалуйста, загрузите PDF-файл!");
+                }
+            }
+        }
+
+        function renderPDF(pdfURL) {
+            pdfjsLib.getDocument(pdfURL).promise.then(pdf => {
+                for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                    pdf.getPage(pageNum).then(page => {
+                        let scale = 1.5;
+                        let viewport = page.getViewport({ scale: scale });
+
+                        let canvas = document.createElement("canvas");
+                        let context = canvas.getContext("2d");
+                        canvas.width = viewport.width;
+                        canvas.height = viewport.height;
+
+                        pdfContainer.appendChild(canvas);
+
+                        let renderContext = {
+                            canvasContext: context,
+                            viewport: viewport
+                        };
+                        page.render(renderContext);
+                    });
+                }
+            });
+        }
+
+        function printPage() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
