@@ -1,12 +1,9 @@
 from flask import Blueprint, send_from_directory, request
-from flask_cors import CORS
 
 import json as js
 
 
 bp = Blueprint("finance", __name__, url_prefix="/finance")
-
-# CORS(bp, resources={r"/api/*": {"origins": ["https://muhammedeveloper1.pythonanywhere.com","http://127.0.0.1:5000"]}})
 
 @bp.route("/")
 def index():

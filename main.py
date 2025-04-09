@@ -1,6 +1,5 @@
 from flask import Flask
 
-# PARKING
 app = Flask(__name__, static_folder=None)
 
 # Подключаем отдельные модули
@@ -17,6 +16,8 @@ app.register_blueprint(tests.bp)
 app.register_blueprint(eprint.bp)
 app.register_blueprint(finance.bp)
 
+
+
 @app.route("/")
 def main():
     return '''
@@ -25,7 +26,3 @@ def main():
     <p><a href='/finance'>finance</a></p>
     <p><a href='/tests'>tests</a></p>
     <p><a href='/qazaqbatyr'>qazaqbatyr</a></p>'''
-
-
-if __name__ == '__main__':
-    app.run(debug=True)
