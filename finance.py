@@ -11,7 +11,7 @@ def index():
 
 @bp.route("/api/<string:api>/")
 def getCategoryes(api):
-	with open("finance/json.json","r") as f:
+	with open("/home/Muhammedeveloper1/servers/finance/json.json","r") as f:
 		json = js.load(f)
 	return json
 

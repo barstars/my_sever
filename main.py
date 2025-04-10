@@ -1,17 +1,28 @@
-from fastapi import FastAPI
-from fastapi.middleware.wsgi import WSGIMiddleware
-from asgi2wsgi import ASGI2WSGI
+from flask import Flask
 
-from main_flask import app as flask_app
+app = Flask(__name__, static_folder=None)
 
-app = FastAPI()
+# Подключаем отдельные модули
+import parking
+import qazaqbatyr
+import tests
+import eprint
+import finance
 
-# Встраиваем Flask-приложение внутрь FastAPI
-app.mount("/", WSGIMiddleware(flask_app))
+# Регистрируем маршруты из файлов
+app.register_blueprint(parking.bp)
+app.register_blueprint(qazaqbatyr.bp)
+app.register_blueprint(tests.bp)
+app.register_blueprint(eprint.bp)
+app.register_blueprint(finance.bp)
 
-# Для локального запуска
-if __name__ == "__main__":
-    import subprocess
-    subprocess.run(["uvicorn", "main:app", "--reload"])
-else:
-	application = ASGI2WSGI(app)
+
+
+@app.route("/")
+def main():
+    return '''
+    <p><a href='/eprint'>eprint</a></p>
+    <p><a href='/eprint/pdf'>printpdf</a></p>
+    <p><a href='/finance'>finance</a></p>
+    <p><a href='/tests'>tests</a></p>
+    <p><a href='/qazaqbatyr'>qazaqbatyr</a></p>'''
